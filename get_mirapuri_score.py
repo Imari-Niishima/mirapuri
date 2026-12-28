@@ -35,6 +35,7 @@ if __name__ == "__main__":
             if cand_id.isdecimal() == True:
                 id_list.append(cand_id)
 
+    print(id_list)
     c = 0
    
     #json形式で出力するためのリスト
