@@ -19,6 +19,19 @@ if __name__ == "__main__":
     #URLからHTMLを取得している
     base_html = requests.get(url).text
 
+    res = requests.get(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
+        },
+        timeout=15,
+    )
+    print("status:", res.status_code, "len:", len(res.text))
+    print("head:", res.text[:300])
+    res.raise_for_status()
+    base_html = res.text
+
     #BeautifulSoupのオブジェクトを作っている
     base_soup = BeautifulSoup(base_html, "html5lib")
     
