@@ -78,7 +78,10 @@ if __name__ == "__main__":
             soup = BeautifulSoup(html, "html5lib")
 
             ##デバッグ##
-            res = session.get(page_url, headers=headers, timeout=15)
+            res = session.get(page_url, headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
+            }, timeout=15)
             print("page:", page_url, "status:", res.status_code, "len:", len(res.text))
             soup = BeautifulSoup(res.text, "html5lib")
             
