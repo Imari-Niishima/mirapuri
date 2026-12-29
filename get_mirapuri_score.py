@@ -77,9 +77,20 @@ if __name__ == "__main__":
             html = session.get(page_url).text
             soup = BeautifulSoup(html, "html5lib")
 
+            ##デバッグ##
+            res = session.get(page_url, headers=headers, timeout=15)
+            print("page:", page_url, "status:", res.status_code, "len:", len(res.text))
+            soup = BeautifulSoup(res.text, "html5lib")
+            
+            elems_name = soup.select('#photoDetail > article > div.mainText > div.information > div.leftContent > div.title > h2')
+            if not elems_name:
+                print("title tag:", soup.title.string if soup.title else None)
+                print("h2 list:", [h.get_text(strip=True) for h in soup.find_all("h2")[:5]])
+                print("photoDetail exists:", bool(soup.select_one("#photoDetail")))
+                continue
+
             #F12キーで要素を取りたいところをクリック、右の青く光ったところを右クリックしてコピー>selectorをコピーしてsoup.selectに張り付ける。nth-childには気をつけろ
             elems_name = soup.select('#photoDetail > article > div.mainText > div.information > div.leftContent > div.title > h2')
-            print(elems_name)
             title = str(elems_name[0].contents[0])
             #print(elems_name[0].contents[0])
                 
