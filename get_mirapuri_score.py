@@ -71,12 +71,15 @@ if __name__ == "__main__":
         for each_id in id_list:
             page_url = "https://mirapri.com/" + each_id
 
+            print(page_url)
+
             #html = requests.get(page_url).text
             html = session.get(page_url).text
             soup = BeautifulSoup(html, "html5lib")
 
             #F12キーで要素を取りたいところをクリック、右の青く光ったところを右クリックしてコピー>selectorをコピーしてsoup.selectに張り付ける。nth-childには気をつけろ
             elems_name = soup.select('#photoDetail > article > div.mainText > div.information > div.leftContent > div.title > h2')
+            print(elems_name)
             title = str(elems_name[0].contents[0])
             #print(elems_name[0].contents[0])
                 
