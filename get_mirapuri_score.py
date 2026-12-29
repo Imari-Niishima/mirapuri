@@ -19,6 +19,7 @@ if __name__ == "__main__":
     #URLからHTMLを取得している
     base_html = requests.get(url).text
 
+    #リクエストのヘッダーを変えて通常のブラウザからアクセスしているように見せているっぽい
     res = requests.get(
         url,
         headers={
@@ -28,7 +29,7 @@ if __name__ == "__main__":
         timeout=15,
     )
     print("status:", res.status_code, "len:", len(res.text))
-    print("head:", res.text[:300])
+    #print("head:", res.text[:300])
     res.raise_for_status()
     base_html = res.text
 
@@ -70,18 +71,17 @@ if __name__ == "__main__":
     with requests.Session() as session:
         for each_id in id_list:
             page_url = "https://mirapri.com/" + each_id
-
             print(page_url)
 
             #html = requests.get(page_url).text
             html = session.get(page_url).text
             soup = BeautifulSoup(html, "html5lib")
 
-            ##デバッグ##
+            #通常のブラウザからアクセスしているように見せている
             res = session.get(page_url, headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
-            }, timeout=15)
+                            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                            "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
+                            }, timeout=15)
             print("page:", page_url, "status:", res.status_code, "len:", len(res.text))
             soup = BeautifulSoup(res.text, "html5lib")
             
